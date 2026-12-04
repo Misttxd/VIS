@@ -21,9 +21,13 @@
 \vspace*{0.24\textheight}
 \begin{center}
     {\large Vývoj informačních systémů\par}
-    \medskip
+    \vspace{1cm}
     {\LARGE Informační systém pro řízení zásob a plánování jídel
     v gastronomickém provozu\par}
+
+    \vfill
+    {\large Andreas Brudovský\par}
+    \vspace*{1cm}
 \end{center}
 \end{titlepage}
 
@@ -40,9 +44,12 @@ Po potvrzení přípravy odečte spotřebované množství ze skladu.
 
 \section{Aktéři a případy užití}
 
-Pracovník kuchyně eviduje suroviny, sleduje zásoby a~potvrzuje přípravu jídel.
-Vedoucí kuchyně spravuje recepty a~rozhoduje, která jídla a~v~jakém množství
-zařadí do denního plánu. Obě role může zastávat stejná osoba.
+Uživatel (\texttt{USER}) pracuje se skladem, surovinami a~recepty,
+vytváří denní plány a~potvrzuje jejich přípravu. Má přístup pouze
+ke svým plánům. Administrátor (\texttt{ADMIN}) má stejné možnosti
+ a~navíc přístup ke všem plánům včetně jejich položek, nákupního seznamu
+ a~potvrzení přípravy. Sklad, katalog surovin a~recepty jsou společné
+pro obě role.
 
 \begin{figure}[htbp]
 \centering
@@ -53,60 +60,32 @@ zařadí do denního plánu. Obě role může zastávat stejná osoba.
 \section{Popis případů užití}
 
 \paragraph{UC1 -- Přijmout surovinu.}
-Pracovník vybere surovinu, zadá přijaté množství a~datum spotřeby.
-Systém uloží příjem jako samostatnou skladovou položku. U~nové suroviny
-pracovník doplní kategorii a~jednotku. Systém ji při příjmu zařadí
-do katalogu. Přijaté množství musí být kladné.
+Uživatel vybere surovinu, zadá množství a~datum spotřeby.
+Systém uloží příjem jako samostatnou skladovou položku.
+Novou surovinu lze při příjmu doplnit do katalogu s~kategorií a~jednotkou.
 
-\paragraph{UC2 -- Zkontrolovat zásoby.}
-Pracovník otevře přehled skladu. U~každé dostupné suroviny vidí součet
-použitelného množství. Přehled zvlášť uvádí suroviny s~kladným zůstatkem
-pod nastaveným minimem a~skladové položky, kterým datum spotřeby
-připadne na dnešek nebo na některý z~následujících tří dnů.
+\paragraph{UC2 -- Zkontrolovat a upravit zásoby.}
+Uživatel zobrazí aktuální zásoby, docházející suroviny a~položky
+s~blížící se expirací. Při ručním odpisu vybere skladovou položku
+ a~množství. Systém sníží zůstatek a~zcela spotřebovanou položku odstraní.
 
-\paragraph{UC3 -- Odepsat zásobu.}
-Při spotřebě mimo denní plán nebo při vyřazení suroviny pracovník vybere
-konkrétní skladovou položku a~zadá množství. Systém sníží její zůstatek.
-Při úplném odepsání položku odstraní ze skladu. Pokud zadané množství
-přesáhne zůstatek, systém zápis odmítne.
+\paragraph{UC3 -- Sestavit denní plán.}
+Uživatel vybere den, recepty a~počet porcí. Systém zobrazí dostupné porce
+jednotlivých jídel a~pro uložený plán sestaví nákupní seznam chybějících
+surovin. Dostupnost i~nákupní seznam vycházejí ze zásob použitelných
+v~den plánu. Uložením plánu se zásoby nemění.
 
 \paragraph{UC4 -- Potvrdit přípravu plánu.}
-Pracovník vybere uložený plán a~potvrdí přípravu všech jeho jídel.
-Systém sečte potřebná množství a~odepíše je ze zásob použitelných
-v~den potvrzení, počínaje nejbližším datem spotřeby. Poté označí plán
-jako připravený. Chybí-li některá surovina, stav skladu i~plánu zůstane
-beze změny. Již připravený plán nelze potvrdit podruhé.
+Uživatel potvrdí přípravu vybraného plánu. Systém odepíše potřebné
+suroviny, přednostně ze zásob s~nejbližší expirací, a~označí plán jako
+připravený. Při nedostatku zásob se změny neprovedou.
+Odpis používá zásoby platné v~den potvrzení.
+Připravený plán nelze potvrdit podruhé.
 
 \paragraph{UC5 -- Založit recept.}
-Vedoucí zadá název jídla, postup, počet porcí a~množství každé suroviny
-pro celý recept. Může vybrat surovinu z~katalogu nebo zadat novou,
-i~když ještě není na skladě. Po uložení je recept k~dispozici pro plánování.
-Recept musí obsahovat alespoň jednu surovinu.
-
-\paragraph{UC6 -- Zjistit dostupné porce.}
-Vedoucí zvolí den přípravy. Systém pro každý recept porovná množství
-potřebné na porci se zásobami použitelnými ve zvolený den. Počet celých
-porcí určí surovina, která vystačí na nejméně porcí. Výsledek platí
-pro každý recept zvlášť. Přednost dostanou proveditelné recepty,
-které využijí surovinu s~blížícím se datem spotřeby.
-
-\paragraph{UC7 -- Sestavit denní plán.}
-Vedoucí vybere den, alespoň jeden recept a~kladný počet porcí pro každé
-jídlo. Systém uloží jeden plán pro daný den. Stejný recept smí být v~plánu
-jen jednou. Plán může počítat i~se surovinami, které je třeba dokoupit.
-Uložením plánu se zásoby nemění.
-
-\paragraph{UC8 -- Zjistit potřebný nákup.}
-Vedoucí vybere uložený plán. Systém sečte potřebu každé suroviny
-napříč všemi plánovanými jídly a~porovná ji se zásobou použitelnou
-v~den plánu. Nákupní seznam obsahuje pouze chybějící množství.
-Pokud zásoby stačí nebo je plán již připravený, seznam je prázdný.
-
-\paragraph{UC9 -- Spravovat katalog surovin.}
-Pracovník zvolí provozní katalog nebo samostatný seznam CSV. Při přidání
-suroviny zadá název, kategorii, jednotku a~minimální zásobu. Podle potřeby
-může založit novou kategorii. Pro sklad, recepty a~plánování se používají
-suroviny z~provozního katalogu.
+Uživatel zadá název, postup, počet porcí a~potřebné suroviny s~množstvím.
+Suroviny vybere z~katalogu nebo založí nové. Recept musí obsahovat
+alespoň jednu surovinu a~po uložení je dostupný pro plánování.
 
 \section{Diagramy aktivit}
 
@@ -142,6 +121,9 @@ daty spotřeby tak patří ke stejné surovině, ale lze je odepisovat zvlášť
   \node[pojem] (recipe) at (10,-2) {Recept};
   \node[pojem] (planline) at (10,-4) {Položka plánu};
   \node[pojem] (plan) at (5,-4) {Denní plán};
+  \node[pojem] (user) at (0,-4) {Uživatel};
+  \draw (user)--node[pocet,at start,anchor=south west]{1}
+    node[pocet,at end,anchor=south east]{0..*}(plan);
   \draw (cat)--node[pocet,at start,anchor=south west]{1}
     node[pocet,at end,anchor=south east]{0..*}(ing);
   \draw (ing)--node[pocet,at start,anchor=south west]{1}
@@ -160,9 +142,9 @@ daty spotřeby tak patří ke stejné surovině, ale lze je odepisovat zvlášť
 
 Recept určuje postup a~základní počet porcí. Každá surovina v~receptu
 má uvedené množství pro tento počet porcí v~jednotce z~katalogu.
-Denní plán patří jednomu dni. Každá jeho položka odkazuje na jeden
+Denní plán patří jednomu uživateli a~jednomu dni. Každá jeho položka odkazuje na jeden
 recept a~určuje, kolik porcí se má připravit. Plán eviduje také to,
-zda už kuchyně přípravu potvrdila.
+zda už byla příprava potvrzena.
 
 \section{Volba technologií a pracovních postupů}
 
@@ -175,27 +157,28 @@ implementacemi stejného rozhraní. Sklad, recepty a~denní plány používají
 PostgreSQL.
 
 \paragraph{Zpracování požadavků.}
-Uživatelské rozhraní tvoří stránka v~HTML, CSS a~JavaScriptu. Při potvrzení
-přípravy odešle identifikátor plánu na server. Serverová část v~Javě~21
+Uživatelské rozhraní je napsané v~Reactu a~TypeScriptu, vzhled upravuje CSS.
+Pomocná funkce v~\texttt{UI/src/api.ts} posílá HTTP požadavky pomocí
+\texttt{fetch} a~přenáší data ve formátu JSON. Při potvrzení přípravy
+odešle identifikátor plánu na server. Serverová část v~Javě~21
 používá Spring Boot. Kontroler převezme požadavek a~předá ho službě,
 která řídí přípravu. Jednotlivé DAO čtou a~zapisují data pomocí JDBC
 a~přímo zadaných SQL dotazů. Výpočet spotřeby tak lze použít i~pro
-sestavení nákupního seznamu.
+sestavení nákupního seznamu. Data požadavků přenášejí objekty DTO,
+například \texttt{RecipeRequest} pro založení receptu.
 
 \paragraph{Výpočet porcí a odpis zásob.}
-Pro každou surovinu systém přepočte použitelné zásoby na počet celých
-porcí podle receptu. Výsledek určuje surovina, která vystačí na nejméně
-porcí. U~denního plánu se naopak vychází z~požadovaného počtu porcí
-a~spotřeba stejné suroviny se sečte přes všechna jídla. Výpočet používá
-desetinný typ \texttt{BigDecimal}. Součet se zaokrouhlí jednou pro každou
-surovinu, takže nákupní seznam i~odpis vycházejí ze stejného množství.
-
-Při potvrzení plánu služba odepisuje nejprve zásoby s~nejbližším datem
-spotřeby. Odpisy a~označení plánu jako připraveného proběhnou v~jedné
-databázové transakci. Pokud například až u~poslední suroviny zásoba
-nestačí, databáze vrátí i~předchozí odpisy tohoto plánu.
+Počet dostupných porcí určuje surovina, které je vzhledem k~receptu
+nejméně. Pro denní plán se potřebná množství sečtou přes všechna jídla.
+Při přípravě se přednostně spotřebují zásoby s~nejbližší expirací.
+Odpis i~změna stavu plánu proběhnou v~jedné transakci.
 \chapter{Skica uživatelského rozhraní}
 
+Wireframy zachycují rozložení rozhraní. Přeškrtnuté plochy
+zastupují vstupní hodnoty a načtená data.
+
+\begin{center}\includegraphics[width=\linewidth]{wireframy/prihlaseni.png}\end{center}
+\clearpage
 \begin{center}\includegraphics[width=\linewidth]{wireframy/sklad.png}\end{center}
 \clearpage
 \begin{center}\includegraphics[width=\linewidth]{wireframy/suroviny.png}\end{center}
@@ -206,42 +189,47 @@ nestačí, databáze vrátí i~předchozí odpisy tohoto plánu.
 \begin{center}\includegraphics[width=\linewidth]{wireframy/planovani.png}\end{center}
 \chapter{Návrh doménového modelu}
 \section{Statický diagram tříd}
-Model tvoří datové třídy z~balíčku \texttt{cz.rest.model}, zapsané
-v~Javě jako \texttt{record}. Čáry znázorňují vazby uložené pomocí
+Model tvoří datové třídy zapsané v~Javě jako \texttt{record}. Čáry znázorňují vazby uložené pomocí
 identifikátorů. Například \texttt{Delivery.ingredientId} určuje, ke které
 surovině skladová položka patří.
 
 \begin{center}
 \begin{tikzpicture}[font=\small,box/.style={draw,fill=white,inner sep=0pt}]
 \node[box] (Category) at (0,0) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries Category}\\\hline
-\texttt{Long id}\\
+\texttt{Integer id}\\
 \texttt{String name}\end{tabular}};
 \node[box] (Ingredient) at (5,0) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries Ingredient}\\\hline
-\texttt{Long id}\\
+\texttt{Integer id}\\
 \texttt{String name}\\
-\texttt{Long categoryId}\\
+\texttt{Integer categoryId}\\
 \texttt{String unit}\\
 \texttt{BigDecimal minimum}\end{tabular}};
 \node[box] (Delivery) at (10,0) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries Delivery}\\\hline
-\texttt{Long id}\\
-\texttt{Long ingredientId}\\
+\texttt{Integer id}\\
+\texttt{Integer ingredientId}\\
 \texttt{BigDecimal remaining}\\
 \texttt{LocalDate expires}\end{tabular}};
 \node[box] (RecipeLine) at (5,-4) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries RecipeLine}\\\hline
-\texttt{long ingredientId}\\
+\texttt{int ingredientId}\\
 \texttt{BigDecimal quantity}\end{tabular}};
 \node[box] (Recipe) at (10,-4) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries Recipe}\\\hline
-\texttt{Long id}\\
+\texttt{Integer id}\\
 \texttt{String name}\\
 \texttt{String instructions}\\
 \texttt{int servings}\end{tabular}};
 \node[box] (MealPlan) at (5,-7.8) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries MealPlan}\\\hline
-\texttt{long id}\\
+\texttt{int id}\\
 \texttt{LocalDate day}\\
-\texttt{boolean prepared}\end{tabular}};
+\texttt{boolean prepared}\\
+\texttt{int userId}\end{tabular}};
+\node[box] (User) at (0,-7.8) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries User}\\\hline
+\texttt{int id}\\
+\texttt{String username}\\
+\texttt{String role}\end{tabular}};
 \node[box] (PlanLine) at (10,-7.8) {\begin{tabular}{l}\multicolumn{1}{c}{\bfseries PlanLine}\\\hline
-\texttt{long recipeId}\\
+\texttt{int recipeId}\\
 \texttt{int portions}\end{tabular}};
+\draw (User)--node[at start,anchor=south west,font=\footnotesize]{1} node[at end,anchor=south east,font=\footnotesize]{0..*}(MealPlan);
 \draw (Category)--node[at start,anchor=south west,font=\footnotesize]{1} node[at end,anchor=south east,font=\footnotesize]{0..*}(Ingredient);
 \draw (Ingredient)--node[at start,anchor=south west,font=\footnotesize]{1} node[at end,anchor=south east,font=\footnotesize]{0..*}(Delivery);
 \draw (Ingredient)--node[at start,anchor=north west,font=\footnotesize]{1} node[at end,anchor=south west,font=\footnotesize]{0..*}(RecipeLine);
@@ -255,6 +243,8 @@ surovině skladová položka patří.
 receptu. \texttt{PlanLine} uchovává počet porcí receptu pro konkrétní denní
 plán. Identifikátor nadřazeného receptu nebo plánu dostává příslušné DAO
 při zápisu jako samostatný parametr.
+\texttt{MealPlan.userId} odkazuje na vlastníka plánu. Jeden uživatel
+může mít více plánů.
 
 \clearpage
 \section{Sekvenční diagram založení receptu (UC5)}
@@ -289,83 +279,123 @@ surovinu nejprve uloží a~použije přidělené ID. V~obou případech
 \texttt{RecipeIngredientDao} zapíše vazbu na recept spolu s~množstvím.
 Pokud některý zápis selže, transakce vrátí i~předchozí zápisy receptu.
 
+\clearpage
 \section{Použité vzory}
-\paragraph{Service Layer a DAO.}
-\texttt{RecipeService.create} určuje pořadí kroků a~hranici transakce.
-Každé ze tří DAO v~diagramu odpovídá za vlastní zápis. Služba tak může
-uložit celý recept jediným voláním z~kontroleru.
-\paragraph{Factory.}
-Při práci se samostatným katalogem vrací \texttt{IngredientDaoFactory}
-podle zvoleného úložiště buď \texttt{PostgresIngredientDao}, nebo
-\texttt{CsvIngredientDao}. Volající pracuje s~rozhraním
-\texttt{Dao\textless Ingredient\textgreater}. Při zakládání receptu služba používá přímo
-databázovou variantu, protože vazba na surovinu vzniká v~PostgreSQL.
-\paragraph{Identity Map.}
-\texttt{IdentityMap} uchovává objekty podle jejich typu a~identifikátoru
-po dobu jednoho HTTP požadavku. Například \texttt{RecipeService.detail}
-při opakovaném čtení stejného receptu vrátí už sestavený detail.
-U~celých seznamů mapa uchovává také pořadí identifikátorů. Po vložení
-receptu \texttt{RecipeDao} zneplatní seznam receptů, aby další čtení
-zahrnulo novou položku.
+Diagramy ukazují pouze třídy a~vazby potřebné pro daný vzor, nikoli celý projekt.
+
+
+\subsection{Service Layer -- vrstva služeb}
+Služby obsahují operace aplikace a~pravidla jejich provedení. Kontroler
+přijme požadavek a~zavolá službu; SQL provádějí jednotlivá DAO.
+Například \texttt{RecipeService.create} řídí založení celého receptu.
+Díky tomu stejnou operaci může využít webové rozhraní i~jiný klient.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{diagramy/vzory/service-layer.png}
+\end{center}
+
+\clearpage
+\subsection{DAO -- přístup k~úložišti}
+DAO odděluje čtení a~zápis dat od pravidel aplikace. Například
+\texttt{RecipeDao} pracuje s~recepty a~\texttt{RecipeIngredientDao}
+ s~jejich položkami. Služba nemusí obsahovat SQL.
+
+U~katalogu surovin existují dvě implementace společného rozhraní
+\texttt{Dao<Ingredient>}. Obě poskytují \texttt{getAllItems}
+ a~\texttt{create}. Ostatní DAO mají vlastní metody podle toho,
+jaká data zpracovávají; toto rozhraní neimplementují.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{diagramy/vzory/dao.png}
+\end{center}
+
+\clearpage
+\subsection{Factory -- výběr implementace}
+\texttt{IngredientDaoFactory} podle zvoleného úložiště vrátí
+\texttt{PostgresIngredientDao} nebo \texttt{CsvIngredientDao}.
+Obě varianty používají rozhraní \texttt{Dao<Ingredient>}, takže služba
+volá stejné metody. Továrna vybírá existující instance dodané Springem.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{diagramy/vzory/factory.png}
+\end{center}
+
+\clearpage
+\subsection{Data Mapper -- převod dat na objekty}
+Mapper převádí data z~úložiště na model aplikace. Například
+\texttt{PostgresIngredientMapper.mapRow} vytvoří \texttt{Ingredient}
+ z~řádku SQL výsledku. \texttt{CsvIngredientMapper} převádí CSV řádky
+na suroviny a~zpět. Model tak nemusí znát názvy SQL sloupců ani formát CSV.
+SQL dotazy a~zápis do databáze zůstávají v~DAO; mapper obstarává převod.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{diagramy/vzory/data-mapper.png}
+\end{center}
+
+\clearpage
+\subsection{Identity Map -- opakované použití načtených objektů}
+Identity Map uchovává načtené objekty podle typu a~ID po dobu jednoho
+HTTP požadavku. Při opakovaném načtení vrátí uložený objekt nebo seznam
+bez dalšího SELECTu. Po změně dat DAO aktualizují nebo zneplatní
+příslušné záznamy v~mapě.
+
+\begin{center}
+\includegraphics[width=\linewidth,height=.55\textheight,keepaspectratio]{diagramy/vzory/identity-map.png}
+\end{center}
+
 \chapter{Architektura systému}
 \section{Logické vrstvy}
 
 \paragraph{Prezentační vrstva.}
-Stránka v~prohlížeči zobrazuje sklad, katalog surovin, recepty a~denní
-plány. JavaScript načítá data a~odesílá formuláře přes HTTP rozhraní
-\texttt{/api}. Na straně serveru přijímají požadavky třídy v~balíčku
-\texttt{controller}. Například tlačítko pro potvrzení přípravy odešle
-\texttt{POST /api/plans/\{id\}/prepare}. Kontroler předá ID plánu
-metodě \texttt{MealPlanningService.prepare}.
+React zobrazuje data a~odesílá požadavky na API.
+Kontrolery přijímají požadavky a~předávají je službám.
 
 \paragraph{Doménová vrstva.}
-Třídy v~balíčku \texttt{model} představují suroviny, skladové položky,
-recepty a~plány. Pravidla pro práci s~nimi provádějí služby v~balíčku
-\texttt{service}. Při potvrzení přípravy služba vypočítá potřebná
-množství a~řídí odpis zásob i~změnu stavu plánu v~jedné transakci.
+Modely představují suroviny, zásoby, recepty a~plány.
+Služby provádějí výpočty a~řídí jednotlivé operace.
 
 \paragraph{Datová vrstva.}
-Třídy v~balíčku \texttt{dao} zajišťují čtení a~zápis. Databázová DAO
-provádějí SQL dotazy přes JDBC. Pro seznam surovin vybírá
-\texttt{IngredientDaoFactory} podle volby uživatele databázové DAO nebo
-\texttt{CsvIngredientDao}. Kategorie se v~obou případech čtou z~PostgreSQL.
+DAO zajišťují čtení a~zápis do PostgreSQL nebo CSV.
+Databázové operace používají JDBC a~SQL.
 
 \section{Fyzické nasazení a propojení komponent}
-Při lokálním spuštění běží na jednom počítači prohlížeč, proces
-Spring Boot a~databázový kontejner. Spring Boot na portu~8081 poskytuje
-jak soubory rozhraní (HTML, CSS a~JavaScript), tak API. Prohlížeč proto
-posílá požadavky na stejný server, ze kterého načetl stránku.
+Frontend běží přes Vite na portu~5173, backend na portu~8081
+ a~PostgreSQL v~Dockeru na portu~5434. Vite přeposílá požadavky
+\texttt{/api} backendu. Připojení k~databázi a~cesta k~CSV jsou nastavené
+v~\texttt{application.properties}.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[font=\small,
-  komponenta/.style={draw,fill=white,align=center,minimum width=3.7cm,minimum height=.85cm},
-  spoj/.style={-{Stealth[length=2mm]}},
-  popis/.style={font=\footnotesize,fill=white,inner sep=2pt}]
-  \node[komponenta] (ui) at (0,0) {Rozhraní v prohlížeči};
-  \draw[rounded corners] (-4.9,-1.25) rectangle (4.9,-6.5);
-  \node[anchor=north west,font=\small\bfseries] at (-4.8,-1.32) {Proces Spring Boot};
-  \node[komponenta] (api) at (0,-2.05) {REST kontrolery};
-  \node[komponenta] (svc) at (0,-3.55) {Doménové služby};
-  \node[komponenta] (factory) at (2.65,-4.65) {IngredientDaoFactory};
-  \node[komponenta] (sql) at (-2.5,-5.9) {Databázová DAO};
-  \node[komponenta] (csv) at (2.65,-5.9) {CsvIngredientDao};
-  \node[komponenta] (db) at (-2.5,-8) {PostgreSQL\\kontejner Docker};
-  \node[komponenta] (file) at (2.65,-8) {Soubor na disku\\\texttt{data/ingredients.csv}};
-  \draw[spoj] (ui)--node[right,popis]{HTTP, port 8081}(api);
-  \draw[spoj] (api)--(svc);
-  \draw[spoj] (svc.west)-|(sql);
-  \draw[spoj] (svc.east)-|(factory);
-  \draw[spoj] (factory)--(csv);
-  \draw[spoj] (factory.west)-|(sql.east);
-  \draw[spoj] (sql)--node[right,popis]{JDBC}(db);
-  \draw[spoj] (csv)--node[right,popis]{čtení a zápis}(file);
+  komponenta/.style={draw,fill=white,align=center,text width=3.9cm,
+    minimum width=4.3cm,minimum height=.9cm,inner sep=5pt},
+  spoj/.style={-{Stealth[length=2mm]},line width=.6pt},
+  popis/.style={font=\footnotesize,fill=white,inner sep=3pt,align=left}]
+  \draw[rounded corners=4pt] (-6,-1.5) rectangle (6,-8.3);
+  \node[anchor=north west,font=\small\bfseries]
+    at (-5.7,-1.7) {Proces Spring Boot};
+
+  \node[komponenta] (ui) at (0,0) {React v prohlížeči};
+  \node[komponenta] (api) at (0,-2.8) {REST kontrolery};
+  \node[komponenta] (svc) at (0,-4.3) {Doménové služby};
+  \node[komponenta] (factory) at (3.1,-5.9) {IngredientDaoFactory};
+  \node[komponenta] (sql) at (-3.1,-7.5) {Databázová DAO};
+  \node[komponenta] (csv) at (3.1,-7.5) {CsvIngredientDao};
+  \node[komponenta] (db) at (-3.1,-9.8) {PostgreSQL\\kontejner Docker};
+  \node[komponenta] (file) at (3.1,-9.8)
+    {Soubor na disku\\\texttt{data/ingredients.csv}};
+
+  \draw[spoj] (ui.south)--node[right,popis]
+    {přes proxy Vite\\port 8081}(api.north);
+  \draw[spoj] (api.south)--(svc.north);
+  \draw[spoj] (svc.west)-|(sql.north);
+  \draw[spoj] (svc.east)-|(factory.north);
+  \draw[spoj] (factory.south)--(csv.north);
+  \draw[spoj] (factory.west)--(0,-5.9)|-(sql.east);
+  \draw[spoj] (sql.south)--node[right,popis]{JDBC}(db.north);
+  \draw[spoj] (csv.south)--node[right,popis]{čtení a zápis}(file.north);
 \end{tikzpicture}
 \caption{Diagram hlavních komponent. Šipka vede od volajícího k~použité komponentě.}
 \end{figure}
 
-Konfigurace v~\texttt{compose.yaml} mapuje port~5434 na lokálním počítači
-na port~5432 kontejneru PostgreSQL. Databázové soubory uchovává svazek
-\texttt{rest\_data}. Připojení k~databázi i~cestu k~souboru CSV určuje
-\texttt{application.properties}. CSV čte a~zapisuje přímo proces aplikace.
 \end{document}

@@ -1,0 +1,47 @@
+Image generation: built-in image_gen; separate image for each pattern.
+
+Shared style prompt:
+Use case: infographic-diagram. Generate ONE polished UML technical diagram
+like a professional Visual Paradigm or diagrams.net export for a Czech school
+LaTeX report. Landscape white canvas. Black lines, light gray class name
+headers, readable black sans-serif font, ample whitespace, crisp orthogonal
+connections. No decorative icons, shadows, gradients, app chrome or watermark.
+Separate UML name, attribute and operation compartments. Exact code identifiers.
+
+Final content specifications, including corrections after generation:
+
+Service Layer:
+RecipeController.create(request): int depends on RecipeService.create(request): int.
+RecipeService depends on RecipeDao.create(recipe): int,
+PostgresIngredientDao.create(ingredient): int,
+RecipeIngredientDao.create(recipeId, line): int.
+Dependency arrows: dashed shafts with OPEN V heads, never closed triangles.
+
+
+DAO:
+Dao<Ingredient> interface with getAllItems(): List<Ingredient>, create(item): int.
+PostgresIngredientDao and CsvIngredientDao realize it: dashed lines and hollow
+triangle heads toward the interface. CatalogService depends on the interface.
+Each implementation connects to its own storage: PostgreSQL or ingredients.csv.
+
+Factory:
+CatalogService.ingredients(storage): List<Ingredient> depends on
+IngredientDaoFactory.select(storage): Dao<Ingredient>.
+Factory selects existing PostgresIngredientDao or CsvIngredientDao, labeled
+postgres and csv. Both implement Dao<Ingredient>. Their only shown operations
+are getAllItems(): List<Ingredient> and create(item): int.
+Do not invent findById, findAll or save methods. No Long identifiers.
+Footer: Továrna vybírá existující instance dodané Springem.
+
+Data Mapper:
+ResultSet -> PostgresIngredientMapper.mapRow(row, rowNumber): Ingredient -> Ingredient.
+CSV row <-> CsvIngredientMapper <-> Ingredient. Ingredient attributes:
+id: Integer, name: String, categoryId: Integer, unit: String, minimum: BigDecimal.
+Footer: Model neobsahuje SQL ani pravidla formátu CSV.
+
+Identity Map:
+Sequence diagram: Volající, DAO / služba, IdentityMap, PostgreSQL.
+Load by ID -> get(typ, id). alt hit returns cached object without SELECT;
+miss returns null, executes SELECT, maps row, put(typ, id, objekt), returns object.
+Dashed lifelines, activation bars, solid call arrows, dashed return arrows.
+Footer: Mapa platí po dobu jednoho HTTP požadavku (@RequestScope).
