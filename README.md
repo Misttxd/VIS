@@ -1,27 +1,27 @@
-# VIS – Informační systém pro správu kuchyně
+# VIS – Kitchen Management Information System
 
-Semestrální projekt z předmětu Vývoj informačních systémů. Aplikace slouží ke správě surovin a skladových zásob, evidenci receptů a plánování jídel v gastronomickém provozu.
+A semester project for the Information Systems Development course. The application is used to manage ingredients and stock, maintain recipes, and plan meals in a food service operation.
 
-## Obsah projektu
+## Project Contents
 
-| Část | Popis | Složka |
+| Component | Description | Folder |
 | --- | --- | --- |
-| **Backend** | REST API v Javě se Spring Boot, aplikační logika a ukládání dat do PostgreSQL nebo CSV | [REST](./REST) |
-| **Frontend** | Webové rozhraní v Reactu a TypeScriptu pro práci se skladem, surovinami, recepty a plány | [UI](./UI) |
-| **Dokumentace** | Vize projektu, UML diagramy, návrhy obrazovek a popis použitých návrhových vzorů | [Documentation](./Documentation) |
+| **Backend** | A REST API in Java with Spring Boot, application logic, and data storage in PostgreSQL or CSV | [REST](./REST) |
+| **Frontend** | A web interface in React and TypeScript for working with stock, ingredients, recipes, and plans | [UI](./UI) |
+| **Documentation** | Project vision, UML diagrams, screen designs, and descriptions of the design patterns used | [Documentation](./Documentation) |
 
-## Hlavní funkce
+## Main Features
 
-- Správa surovin, kategorií a minimálních zásob.
-- Evidence dodávek, expirací a odpisů ze skladu.
-- Tvorba receptů se surovinami, postupem a počtem porcí.
-- Plánování jídel a výpočet dostupných porcí i chybějících surovin.
-- Potvrzení přípravy jídla s odečtením zásob podle expirace.
-- Přihlášení uživatelů s rolí administrátora nebo běžného uživatele.
+- Management of ingredients, categories, and minimum stock levels.
+- Tracking of deliveries, expiration dates, and stock withdrawals.
+- Creation of recipes with ingredients, instructions, and serving counts.
+- Meal planning and calculation of available servings and missing ingredients.
+- Confirmation of meal preparation with stock deduction by expiration date.
+- User login with administrator or regular user roles.
 
-## Použité technologie
+## Technologies Used
 
 - **Backend:** Java 21, Spring Boot, JDBC, Maven.
-- **Ukládání dat:** PostgreSQL nebo CSV, Docker Compose pro databázi.
+- **Data storage:** PostgreSQL or CSV, Docker Compose for the database.
 - **Frontend:** React, TypeScript, Vite.
-- **Dokumentace:** LaTeX, UML.
+- **Documentation:** LaTeX, UML.
