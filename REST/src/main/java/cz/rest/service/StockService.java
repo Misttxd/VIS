@@ -6,7 +6,7 @@ import cz.rest.model.Delivery;
 import cz.rest.model.Ingredient;
 import cz.rest.model.StockLevel;
 import cz.rest.dao.DeliveryDao;
-import cz.rest.dao.PostgresIngredientDao;
+import cz.rest.dao.IngredientDao;
 import java.util.ArrayList;
 import cz.rest.dto.StockOverview;
 import java.util.List;
@@ -17,11 +17,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class StockService {
     private final DeliveryDao deliveryDao;
-    private final PostgresIngredientDao postgresIngredientDao;
+    private final IngredientDao ingredientDao;
 
-    public StockService(DeliveryDao deliveryDao,PostgresIngredientDao postgresIngredientDao) {
+    public StockService(DeliveryDao deliveryDao,IngredientDao ingredientDao) {
         this.deliveryDao = deliveryDao;
-        this.postgresIngredientDao = postgresIngredientDao;
+        this.ingredientDao = ingredientDao;
     }
 
     @Transactional
@@ -35,7 +35,7 @@ public class StockService {
                 throw new IllegalArgumentException("Vyplňte název, kategorii a jednotku nové suroviny.");
             }
             Ingredient ingredient = new Ingredient(null, delivery.name(), delivery.categoryId(), delivery.unit(), BigDecimal.ZERO);
-            ingredientId = postgresIngredientDao.create(ingredient);
+            ingredientId = ingredientDao.create(ingredient);
         }
         return deliveryDao.receive(new Delivery(null, ingredientId, delivery.remaining(), delivery.expires()));
     }

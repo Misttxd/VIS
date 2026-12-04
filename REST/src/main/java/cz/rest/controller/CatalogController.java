@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import cz.rest.service.CatalogService;
 
@@ -31,12 +30,12 @@ public class CatalogController {
     }
 
     @GetMapping("/ingredients")
-    public List<Ingredient> ingredients(@RequestParam(defaultValue = "postgres") String storage) {
-        return catalogService.ingredients(storage);
+    public List<Ingredient> ingredients() {
+        return catalogService.ingredients();
     }
 
     @PostMapping("/ingredients")
-    public int addIngredient(@RequestParam(defaultValue = "postgres") String storage, @RequestBody Ingredient ingredient) {
-        return catalogService.addIngredient(storage, ingredient);
+    public int addIngredient(@RequestBody Ingredient ingredient) {
+        return catalogService.addIngredient(ingredient);
     }
 }

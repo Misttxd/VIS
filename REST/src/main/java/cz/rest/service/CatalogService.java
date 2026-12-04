@@ -5,17 +5,17 @@ import cz.rest.model.Ingredient;
 import cz.rest.dao.CategoryDao;
 import java.util.List;
 import org.springframework.stereotype.Service;
-import cz.rest.factory.IngredientDaoFactory;
+import cz.rest.dao.IngredientDao;
 
 @Service
 public class CatalogService {
     private final CategoryDao categoryDao;
-    private final IngredientDaoFactory ingredientDaoFactory;
+    private final IngredientDao ingredientDao;
 
     public CatalogService(CategoryDao categoryDao,
-                          IngredientDaoFactory ingredientDaoFactory) {
+                          IngredientDao ingredientDao) {
         this.categoryDao = categoryDao;
-        this.ingredientDaoFactory = ingredientDaoFactory;
+        this.ingredientDao = ingredientDao;
     }
 
     public List<Category> categories() {
@@ -26,11 +26,11 @@ public class CatalogService {
         return categoryDao.create(name);
     }
 
-    public List<Ingredient> ingredients(String storage) {
-        return ingredientDaoFactory.select(storage).getAllItems();
+    public List<Ingredient> ingredients() {
+        return ingredientDao.getAllItems();
     }
 
-    public int addIngredient(String storage, Ingredient ingredient) {
+    public int addIngredient(Ingredient ingredient) {
         if (ingredient.name() == null || ingredient.name().isBlank() || ingredient.categoryId() == null) {
             throw new IllegalArgumentException("Vyplňte jméno a kategorii suroviny.");
         }
@@ -38,6 +38,6 @@ public class CatalogService {
                 || !List.of("g", "ml", "ks").contains(ingredient.unit())) {
             throw new IllegalArgumentException("Zkontrolujte jednotku a minimální zásobu.");
         }
-        return ingredientDaoFactory.select(storage).create(ingredient);
+        return ingredientDao.create(ingredient);
     }
 }

@@ -1,5 +1,4 @@
 import {PageContent} from "../components/PageContent";
-import {useState} from "react";
 import {api, useData} from "../api";
 import {Options} from "../components/Controls";
 import {Form} from "../components/Form";
@@ -7,15 +6,13 @@ import type {PageProps, Ingredient} from "../types";
 
 export default function Catalog(props: PageProps) {
   const {categories, version, report} = props;
-  const [storage, setStorage] = useState("postgres");
-  const path = "ingredients?storage=" + storage;
+  const path = "ingredients";
   const items = useData<Ingredient[] | null>(path, version, report, null);
   function add(data: FormData) {
     return api(path, {name: data.get("name"), categoryId: Number(data.get("category")), unit: data.get("unit"), minimum: Number(data.get("minimum"))});
   }
   return <PageContent ready={items !== null}><section className="catalog-section"><h2>Katalog surovin</h2><p>Přehled surovin podle kategorií a jejich měrných jednotek.</p><div className="grid">
-    <article className="card wide"><label>Otevřený seznam<select value={storage} onChange={e => setStorage(e.target.value)}>
-      <option value="postgres">Katalog kuchyně</option><option value="csv">Samostatný seznam (CSV)</option></select></label>
+    <article className="card wide">
       <div id="catalog">{items?.length === 0 && <p>V tomto seznamu zatím nejsou žádné suroviny.</p>}
         {categories.map(c => {
           const names = (items ?? []).filter(i => i.categoryId === c.id).map(i => i.name + " (" + i.unit + ")");

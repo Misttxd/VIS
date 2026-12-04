@@ -1,6 +1,6 @@
 package cz.rest.service;
 
-import cz.rest.dao.PostgresIngredientDao;
+import cz.rest.dao.IngredientDao;
 import cz.rest.dto.RecipeIngredientRequest;
 import cz.rest.model.Ingredient;
 import java.math.BigDecimal;
@@ -22,11 +22,11 @@ public class RecipeService {
     private final RecipeDao recipeDao;
     private final RecipeIngredientDao recipeIngredientDao;
 
-    private final PostgresIngredientDao ingredientDao;
+    private final IngredientDao ingredientDao;
 
     private final IdentityMap identityMap;
 
-    public RecipeService(RecipeDao recipeDao,RecipeIngredientDao recipeIngredientDao, PostgresIngredientDao ingredientDao, IdentityMap identityMap) {
+    public RecipeService(RecipeDao recipeDao,RecipeIngredientDao recipeIngredientDao, IngredientDao ingredientDao, IdentityMap identityMap) {
         this.identityMap = identityMap;
         this.ingredientDao = ingredientDao;
         this.recipeDao = recipeDao;

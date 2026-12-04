@@ -1,13 +1,14 @@
-package cz.rest.dao;
+package cz.rest.dao.postgres;
+
+import cz.rest.dao.IngredientDao;
+import cz.rest.dao.IdentityMap;
 
 import cz.rest.mapper.PostgresIngredientMapper;
 import cz.rest.model.Ingredient;
 import org.springframework.jdbc.core.simple.JdbcClient;
-import org.springframework.stereotype.Repository;
 import java.util.List;
 
-@Repository
-public class PostgresIngredientDao implements Dao<Ingredient> {
+public class PostgresIngredientDao implements IngredientDao {
     private final PostgresIngredientMapper mapper = new PostgresIngredientMapper();
     private final JdbcClient db;
     private final IdentityMap identityMap;
